@@ -1,0 +1,1 @@
+/usr/bin/c++  -arch x86_64 -Wl,-search_paths_first -Wl,-headerpad_max_install_names CMakeFiles/tests.dir/test/test_figures.cpp.o CMakeFiles/tests.dir/src/Triangle.cpp.o CMakeFiles/tests.dir/src/Square.cpp.o CMakeFiles/tests.dir/src/Octagon.cpp.o CMakeFiles/tests.dir/src/Point.cpp.o -o tests  /usr/local/lib/libgtest_main.a /usr/local/lib/libgtest.a

@@ -1,0 +1,5 @@
+/Users/sergejmartynov/Projects/OPP_lab3/build/CMakeFiles/lab3_main.dir
+/Users/sergejmartynov/Projects/OPP_lab3/build/CMakeFiles/tests.dir
+/Users/sergejmartynov/Projects/OPP_lab3/build/CMakeFiles/test.dir
+/Users/sergejmartynov/Projects/OPP_lab3/build/CMakeFiles/edit_cache.dir
+/Users/sergejmartynov/Projects/OPP_lab3/build/CMakeFiles/rebuild_cache.dir
