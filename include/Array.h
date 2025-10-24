@@ -1,10 +1,10 @@
 #ifndef ARRAY_H
 #define ARRAY_H
 
-#include <memory>
-#include <iostream>
-#include <stdexcept>
-#include "Figure.h"
+#include <memory> 
+#include <iostream> 
+#include <stdexcept> 
+#include "Figure.h" 
 
 class Array {
 public:
@@ -12,7 +12,7 @@ public:
     ~Array() = default;
 
     // no copy
-    Array(const Array&) = delete; // 
+    Array(const Array&) = delete; 
     Array& operator=(const Array&) = delete;
 
     void add(std::unique_ptr<Figure> fig);
@@ -30,7 +30,7 @@ private:
     std::unique_ptr<std::unique_ptr<Figure>[]> data; // массив указателей на фигуры
     size_t size;
     size_t capacity;
-    void resize();
+    void resize(); // увеличивает capacity и переносит элементы
 };
 
 #endif // ARRAY_H

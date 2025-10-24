@@ -13,7 +13,7 @@ public:
     Triangle& operator=(Triangle&& other) noexcept; //перемещающее присваивание
     ~Triangle();
 
-    // Figure overrides
+    // переопределения Figure
     void print(std::ostream& os) const override;
     void read(std::istream& is) override;
     bool validate() const override;

@@ -8,13 +8,13 @@ class Octagon : public Figure {
 public:
     Octagon();
     Octagon(const std::array<Point,8>& pts_);
-    Octagon(const Octagon& other);
-    Octagon(Octagon&& other) noexcept;
-    Octagon& operator=(const Octagon& other);
-    Octagon& operator=(Octagon&& other) noexcept;
+    Octagon(const Octagon& other); //копирование
+    Octagon(Octagon&& other) noexcept; //перемещение
+    Octagon& operator=(const Octagon& other); // копирующее присваивание
+    Octagon& operator=(Octagon&& other) noexcept; //  перемещающее присваивание
     ~Octagon();
 
-    // Figure overrides
+    // переопределения Figure
     void print(std::ostream& os) const override;
     void read(std::istream& is) override;
     bool validate() const override;

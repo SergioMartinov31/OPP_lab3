@@ -12,24 +12,33 @@ Square::Square(const Point& a_, const Point& b_, const Point& c_, const Point& d
     v[0]=a_; v[1]=b_; v[2]=c_; v[3]=d_;
 }
 
+
+// копирующий конструктор
 Square::Square(const Square& other) {
     v = new Point[4];
-    for (int i=0;i<4;++i) v[i] = other.v[i];
+    for (int i = 0; i < 4; ++i){
+         v[i] = other.v[i];
+    }
 }
 
+// конструктор перемещения
 Square::Square(Square&& other) noexcept {
     v = other.v;
     other.v = nullptr;
 }
 
+// копирующее присваивание
 Square& Square::operator=(const Square& other) {
     if (this == &other) return *this;
     delete[] v;
     v = new Point[4];
-    for (int i=0;i<4;++i) v[i] = other.v[i];
+    for (int i = 0; i < 4; ++i){
+         v[i] = other.v[i];
+    }
     return *this;
 }
 
+// присваивание перемещением
 Square& Square::operator=(Square&& other) noexcept {
     if (this == &other) return *this;
     delete[] v;
@@ -42,16 +51,22 @@ Square::~Square() { delete[] v; }
 
 void Square::print(std::ostream& os) const {
     os << "Square: ";
-    for (int i=0;i<4;++i) os << v[i] << " ";
+    for (int i = 0; i < 4; ++i){
+         os << v[i] << " ";
+    }
 }
 
 void Square::read(std::istream& is) {
-    for (int i=0;i<4;++i) is >> v[i];
+    for (int i = 0; i < 4; ++i){
+         is >> v[i];
+    }
 }
 
 bool Square::validate() const {
-    // check equal sides (approx) and non-zero
-    auto d = [](const Point& p, const Point& q){ double dx=p.x-q.x, dy=p.y-q.y; return dx*dx+dy*dy; };
+    // проверка на равенство сторон (приблизительно) и не нулевые
+    auto d = [](const Point& p, const Point& q){
+         double dx=p.x-q.x, dy=p.y-q.y; return dx*dx+dy*dy; 
+    };
     double s0 = d(v[0],v[1]);
     double s1 = d(v[1],v[2]);
     double s2 = d(v[2],v[3]);
@@ -61,7 +76,7 @@ bool Square::validate() const {
 }
 
 Point Square::center() const {
-    return Point((v[0].x + v[2].x)/2.0, (v[0].y + v[2].y)/2.0); // midpoint of diagonal
+    return Point((v[0].x + v[2].x)/2.0, (v[0].y + v[2].y)/2.0); //середина диангонали
 }
 
 double Square::surface() const {

@@ -7,13 +7,13 @@ class Square : public Figure {
 public:
     Square();
     Square(const Point& a_, const Point& b_, const Point& c_, const Point& d_);
-    Square(const Square& other);
-    Square(Square&& other) noexcept;
-    Square& operator=(const Square& other);
-    Square& operator=(Square&& other) noexcept;
+    Square(const Square& other); // копирующий конструктор
+    Square(Square&& other) noexcept; // конструктор перемещения
+    Square& operator=(const Square& other); // копирующее присваивание
+    Square& operator=(Square&& other) noexcept; // присваивание перемещением
     ~Square();
 
-    // Figure overrides
+    // переопределения Figure
     void print(std::ostream& os) const override;
     void read(std::istream& is) override;
     bool validate() const override;
