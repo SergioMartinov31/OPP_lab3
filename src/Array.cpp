@@ -14,7 +14,9 @@ void Array::add(std::unique_ptr<Figure> fig) {
 void Array::remove(size_t index) {
     if (index >= size) throw std::out_of_range("Invalid index");
     data[index].reset();
-    for (size_t i = index; i < size - 1; ++i) data[i] = std::move(data[i + 1]);
+    for (size_t i = index; i < size - 1; ++i) {
+        data[i] = std::move(data[i + 1]);
+    }
     data[--size].reset();
 }
 
@@ -44,7 +46,9 @@ void Array::printCenters() const {
 
 double Array::totalSurface() const {
     double total = 0;
-    for (size_t i = 0; i < size; ++i) total += static_cast<double>(*data[i]);
+    for (size_t i = 0; i < size; ++i) {
+         total += static_cast<double>(*data[i]);
+    }
     return total;
 }
 
@@ -53,6 +57,8 @@ size_t Array::getSize() const { return size; }
 void Array::resize() {
     capacity *= 2;
     auto newData = std::make_unique<std::unique_ptr<Figure>[]>(capacity);
-    for (size_t i = 0; i < size; ++i) newData[i] = std::move(data[i]);
+    for (size_t i = 0; i < size; ++i) {
+        newData[i] = std::move(data[i]);
+    }
     data = std::move(newData);
 }

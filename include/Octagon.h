@@ -25,6 +25,6 @@ public:
     bool operator==(const Figure& other) const override;
 
 private:
-    Point* pts; // dynamic array of 8 Points
+    Point* pts; //динамический массив из 8 точек
 };
 #endif // OCTAGON_H

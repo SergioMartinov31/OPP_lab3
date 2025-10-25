@@ -63,16 +63,21 @@ void Square::read(std::istream& is) {
 }
 
 bool Square::validate() const {
-    // проверка на равенство сторон (приблизительно) и не нулевые
-    auto d = [](const Point& p, const Point& q){
-         double dx=p.x-q.x, dy=p.y-q.y; return dx*dx+dy*dy; 
-    };
-    double s0 = d(v[0],v[1]);
-    double s1 = d(v[1],v[2]);
-    double s2 = d(v[2],v[3]);
-    double s3 = d(v[3],v[0]);
-    if (s0 < 1e-12) return false;
-    return std::abs(s0-s1) < 1e-6 && std::abs(s1-s2) < 1e-6 && std::abs(s2-s3) < 1e-6;
+    // Вычисляем квадраты длин всех сторон
+    double dx01 = v[0].x - v[1].x, dy01 = v[0].y - v[1].y;
+    double dx12 = v[1].x - v[2].x, dy12 = v[1].y - v[2].y;
+    double dx23 = v[2].x - v[3].x, dy23 = v[2].y - v[3].y;
+    double dx30 = v[3].x - v[0].x, dy30 = v[3].y - v[0].y;
+    
+    double s01 = dx01*dx01 + dy01*dy01;
+    double s12 = dx12*dx12 + dy12*dy12;
+    double s23 = dx23*dx23 + dy23*dy23;
+    double s30 = dx30*dx30 + dy30*dy30;
+    
+
+    return std::abs(s01 - s12) < 1e-6 &&
+           std::abs(s12 - s23) < 1e-6 &&
+           std::abs(s23 - s30) < 1e-6;
 }
 
 Point Square::center() const {
@@ -89,6 +94,8 @@ Square::operator double() const { return surface(); }
 bool Square::operator==(const Figure& other) const {
     if (typeid(*this) != typeid(other)) return false;
     const Square& o = static_cast<const Square&>(other);
-    for (int i=0;i<4;++i) if (v[i].x!=o.v[i].x || v[i].y!=o.v[i].y) return false;
+    for (int i = 0; i < 4; ++i) if (v[i].x != o.v[i].x || v[i].y != o.v[i].y){
+         return false;
+    }
     return true;
 }

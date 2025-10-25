@@ -26,4 +26,4 @@ public:
 private:
     Point* v; // v[0..3]
 };
-#endif // SQUARE_H
+#endif

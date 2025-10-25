@@ -26,4 +26,4 @@ public:
 private:
     Point* v; // v[0], v[1], v[2]
 };
-#endif // TRIANGLE_H
+#endif 

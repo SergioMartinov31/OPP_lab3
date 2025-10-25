@@ -28,7 +28,9 @@ Triangle& Triangle::operator=(const Triangle& other) { //Triangle a, b; a = b;
     if (this == &other) return *this;
     delete[] v;
     v = new Point[3];
-    for (int i=0;i<3;++i) v[i] = other.v[i];
+    for (int i = 0; i < 3; ++i){
+         v[i] = other.v[i];
+    }
     return *this;
 }
 
@@ -46,15 +48,18 @@ Triangle::~Triangle() {
 
 void Triangle::print(std::ostream& os) const { //вывед: Triangle: (0,0) (1,0) (0,1)
     os << "Triangle: ";
-    for (int i=0;i<3;++i) os << v[i] << " ";
+    for (int i = 0; i < 3; ++i){
+         os << v[i] << " ";
+    }
 }
 
 void Triangle::read(std::istream& is) { //читает точки вида:0 0  1 0  0 1
-    for (int i=0;i<3;++i) is >> v[i];
+    for (int i = 0; i < 3; ++i){
+         is >> v[i];
+    }
 }
 
 bool Triangle::validate() const {
-    // площадь больше > 0, 1уе-12 для учёта погрешности
     return surface() > 1e-12;
 }
 
@@ -72,6 +77,6 @@ Triangle::operator double() const { return surface(); } //приведение �
 bool Triangle::operator==(const Figure& other) const {
     if (typeid(*this) != typeid(other)) return false;
     const Triangle& o = static_cast<const Triangle&>(other);
-    for (int i=0;i<3;++i) if (v[i].x!=o.v[i].x || v[i].y!=o.v[i].y) return false;
+    for (int i = 0; i < 3; ++i) if (v[i].x!=o.v[i].x || v[i].y!=o.v[i].y) return false;
     return true;
 }

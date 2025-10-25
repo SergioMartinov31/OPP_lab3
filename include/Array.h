@@ -33,4 +33,4 @@ private:
     void resize(); // увеличивает capacity и переносит элементы
 };
 
-#endif // ARRAY_H
+#endif 

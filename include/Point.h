@@ -28,4 +28,4 @@ inline std::istream& operator>>(std::istream& is, Point& p) {
     return is >> p.x >> p.y;
 }
 
-#endif // POINT_H
+#endif 
